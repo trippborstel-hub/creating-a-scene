@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creating a Scene — Home Staging | California's Central Coast & Bay Area</title>
+<meta name="description" content="Creating a Scene offers expert home staging services across California's Central Coast & Bay Area. Coastal chic design by Sandy Silva & Sydney Broussard.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Libre+Franklin:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #F5F0EB;
+    --driftwood: #C4B5A4;
+    --ocean-deep: #2C4A52;
+    --ocean-mid: #3D6B7A;
+    --seafoam: #9FBEC7;
+    --shell: #E8DDD3;
+    --white: #FFFFFF;
+    --warm-gray: #8A8278;
+    --text-dark: #2A2520;
+    --text-light: #6B635A;
+    --coral-accent: #C4897A;
+    --sage: #A3B5A0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Libre Franklin', sans-serif;
+    color: var(--text-dark);
+    background: var(--sand);
+    overflow-x: hidden;
+  }
+
+  /* ─── Typography ─── */
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+  }
+
+  /* ─── Utility ─── */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  /* ─── Navigation ─── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.5s ease;
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(245, 240, 235, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 20px rgba(0,0,0,0.06);
+    padding: 0.9rem 2.5rem;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    text-decoration: none;
+    transition: color 0.4s;
+  }
+
+  nav.scrolled .nav-logo {
+    color: var(--ocean-deep);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.9);
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.4s;
+    position: relative;
+  }
+
+  nav.scrolled .nav-links a {
+    color: var(--text-light);
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--coral-accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 200;
+  }
+
+  .hamburger span {
+    width: 24px;
+    height: 1.5px;
+    background: var(--white);
+    transition: all 0.3s;
+  }
+
+  nav.scrolled .hamburger span {
+    background: var(--ocean-deep);
+  }
+
+  /* ─── Hero ─── */
+  .hero {
+    height: 100vh;
+    min-height: 700px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(
+      165deg,
+      var(--ocean-deep) 0%,
+      var(--ocean-mid) 35%,
+      var(--seafoam) 65%,
+      var(--driftwood) 100%
+    );
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(159, 190, 199, 0.3) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(196, 137, 122, 0.15) 0%, transparent 50%);
+    z-index: 1;
+  }
+
+  /* Decorative wave shapes */
+  .hero-wave {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    z-index: 2;
+  }
+
+  .hero-wave svg {
+    display: block;
+    width: 100%;
+    height: 120px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: var(--white);
+    padding: 0 2rem;
+    animation: fadeUp 1.2s ease-out;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tagline {
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    opacity: 0.85;
+  }
+
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--shell);
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+    opacity: 0.9;
+  }
+
+  .btn-primary {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: all 0.4s ease;
+    background: transparent;
+  }
+
+  .btn-primary:hover {
+    background: var(--white);
+    color: var(--ocean-deep);
+    border-color: var(--white);
+  }
+
+  .btn-dark {
+    border-color: var(--ocean-deep);
+    color: var(--ocean-deep);
+  }
+
+  .btn-dark:hover {
+    background: var(--ocean-deep);
+    color: var(--white);
+  }
+
+  /* ─── Section Styling ─── */
+  section {
+    padding: 7rem 0;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--coral-accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    color: var(--ocean-deep);
+    margin-bottom: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+    color: var(--text-light);
+    max-width: 560px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ─── About ─── */
+  #about {
+    background: var(--white);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-image-container {
+    position: relative;
+  }
+
+  .about-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: url('IMG_5132.JPEG') center center / cover no-repeat;
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-image::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 40px,
+        rgba(255,255,255,0.03) 40px,
+        rgba(255,255,255,0.03) 41px
+      );
+  }
+
+  .about-image-label {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1.5rem;
+    background: var(--coral-accent);
+    color: var(--white);
+    padding: 1.2rem 1.8rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .about-text p {
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+    font-size: 0.95rem;
+  }
+
+  .about-names {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--shell);
+    display: flex;
+    gap: 3rem;
+  }
+
+  .about-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--ocean-deep);
+  }
+
+  .about-name span {
+    display: block;
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    font-weight: 400;
+    margin-top: 0.3rem;
+  }
+
+  /* ─── Services ─── */
+  #services {
+    background: var(--sand);
+    position: relative;
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .services-header .section-subtitle {
+    margin: 0 auto;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    padding: 3rem 2.5rem;
+    position: relative;
+    transition: all 0.4s ease;
+    border: 1px solid transparent;
+  }
+
+  .service-card:hover {
+    border-color: var(--seafoam);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(44, 74, 82, 0.08);
+  }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.8rem;
+    position: relative;
+  }
+
+  .service-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--ocean-mid);
+    fill: none;
+    stroke-width: 1.2;
+  }
+
+  .service-card h3 {
+    font-size: 1.5rem;
+    color: var(--ocean-deep);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+
+  .service-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coral-accent);
+    font-weight: 500;
+  }
+
+  /* ─── Portfolio ─── */
+  #portfolio {
+    background: var(--white);
+  }
+
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 280px;
+    gap: 1.2rem;
+  }
+
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .portfolio-item:nth-child(1) { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .portfolio-item:nth-child(2) { grid-column: 8 / 13; }
+  .portfolio-item:nth-child(3) { grid-column: 8 / 13; }
+  .portfolio-item:nth-child(4) { grid-column: 1 / 5; }
+  .portfolio-item:nth-child(5) { grid-column: 5 / 9; }
+  .portfolio-item:nth-child(6) { grid-column: 9 / 13; }
+
+  .portfolio-item .p-bg {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.6s ease;
+  }
+
+  .portfolio-item:hover .p-bg {
+    transform: scale(1.05);
+  }
+
+  .portfolio-item:nth-child(1) .p-bg {
+    background: linear-gradient(135deg, #9FBEC7 0%, #C4B5A4 60%, #E8DDD3 100%);
+  }
+  .portfolio-item:nth-child(2) .p-bg {
+    background: linear-gradient(160deg, #C4B5A4 0%, #A3B5A0 100%);
+  }
+  .portfolio-item:nth-child(3) .p-bg {
+    background: linear-gradient(145deg, #3D6B7A 0%, #9FBEC7 100%);
+  }
+  .portfolio-item:nth-child(4) .p-bg {
+    background: linear-gradient(130deg, #E8DDD3 0%, #C4897A 100%);
+  }
+  .portfolio-item:nth-child(5) .p-bg {
+    background: linear-gradient(150deg, #2C4A52 0%, #3D6B7A 100%);
+  }
+  .portfolio-item:nth-child(6) .p-bg {
+    background: linear-gradient(140deg, #A3B5A0 0%, #E8DDD3 100%);
+  }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 74, 82, 0.7);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+  }
+
+  .portfolio-overlay h4 {
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.3rem;
+  }
+
+  .portfolio-overlay span {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ─── Process ─── */
+  #process {
+    background: var(--ocean-deep);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #process::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(159, 190, 199, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  #process .section-label { color: var(--seafoam); }
+  #process .section-title { color: var(--white); }
+  #process .section-subtitle { color: rgba(255,255,255,0.6); }
+
+  .process-header {
+    text-align: center;
+    margin-bottom: 4.5rem;
+  }
+
+  .process-header .section-subtitle {
+    margin: 0 auto;
+  }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    position: relative;
+  }
+
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2.2rem;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--seafoam), transparent);
+    opacity: 0.3;
+  }
+
+  .process-step {
+    text-align: center;
+    position: relative;
+  }
+
+  .step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--seafoam);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 1.2rem;
+  }
+
+  .process-step h3 {
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 0.8rem;
+    color: var(--shell);
+  }
+
+  .process-step p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.5);
+    font-weight: 300;
+  }
+
+  /* ─── Testimonial ─── */
+  .testimonial-section {
+    background: var(--shell);
+    padding: 6rem 0;
+    text-align: center;
+  }
+
+  .testimonial-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ocean-deep);
+    max-width: 750px;
+    margin: 0 auto 2rem;
+    line-height: 1.5;
+  }
+
+  .testimonial-quote::before {
+    content: '"';
+    display: block;
+    font-size: 4rem;
+    color: var(--coral-accent);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .testimonial-author {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+  }
+
+  /* ─── Contact ─── */
+  #contact {
+    background: var(--white);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info {
+    padding-top: 1rem;
+  }
+
+  .contact-detail {
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-detail-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--warm-gray);
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+
+  .contact-detail-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    color: var(--ocean-deep);
+  }
+
+  .contact-detail-value a {
+    color: var(--ocean-deep);
+    text-decoration: none;
+    border-bottom: 1px solid var(--driftwood);
+    transition: border-color 0.3s;
+  }
+
+  .contact-detail-value a:hover {
+    border-color: var(--coral-accent);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    position: relative;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 1rem 0;
+    border: none;
+    border-bottom: 1px solid var(--driftwood);
+    background: transparent;
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--ocean-mid);
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: var(--driftwood);
+    font-weight: 300;
+  }
+
+  .form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+    padding: 1rem 3rem;
+    background: var(--ocean-deep);
+    color: var(--white);
+    border: 1px solid var(--ocean-deep);
+    font-family: 'Libre Franklin', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    font-weight: 500;
+    margin-top: 0.5rem;
+  }
+
+  .submit-btn:hover {
+    background: transparent;
+    color: var(--ocean-deep);
+  }
+
+  /* ─── Footer ─── */
+  footer {
+    background: var(--ocean-deep);
+    color: rgba(255,255,255,0.5);
+    padding: 4rem 0 2.5rem;
+  }
+
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+    max-width: 280px;
+    line-height: 1.6;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    transition: color 0.3s;
+  }
+
+  .footer-links a:hover {
+    color: var(--seafoam);
+  }
+
+  .footer-bottom {
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+  }
+
+  .footer-bottom span {
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── Scroll Animations ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(44, 74, 82, 0.97);
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      z-index: 150;
+    }
+
+    .nav-links.open a {
+      color: var(--white) !important;
+      font-size: 1.1rem;
+    }
+
+    .about-grid,
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .process-steps {
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .process-steps::before { display: none; }
+
+    .portfolio-grid {
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: 220px;
+    }
+
+    .portfolio-item:nth-child(1) { grid-column: 1 / 3; grid-row: auto; }
+    .portfolio-item:nth-child(2),
+    .portfolio-item:nth-child(3),
+    .portfolio-item:nth-child(4),
+    .portfolio-item:nth-child(5),
+    .portfolio-item:nth-child(6) { grid-column: auto; }
+
+    .portfolio-header { flex-direction: column; gap: 1.5rem; align-items: flex-start; }
+
+    .form-row { grid-template-columns: 1fr; }
+
+    .footer-content { flex-direction: column; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 5rem 0; }
+    .process-steps { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+    .portfolio-item:nth-child(1) { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Creating a Scene</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tagline">Home Staging · California's Central Coast & Bay Area</div>
+    <h1>Creating <em>a Scene</em></h1>
+    <p class="hero-subtitle">Coastal-inspired staging that transforms spaces and captivates buyers across California's Central Coast and Bay Area.</p>
+    <a href="#contact" class="btn-primary">Get a Consultation</a>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <path d="M0,60 C240,120 480,0 720,60 C960,120 1200,0 1440,60 L1440,120 L0,120 Z" fill="#F5F0EB"/>
+    </svg>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-container reveal">
+        <div class="about-image"></div>
+        <div class="about-image-label">Est. Aptos, CA</div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">Where Coastal<br>Meets Chic</h2>
+        <p>Creating a Scene is a boutique home staging company based in Aptos, California, serving California's Central Coast and Bay Area. We believe that every home has a story — our job is to help buyers see themselves in it.</p>
+        <p>Founded by sisters Sydney Broussard and Sandy Silva, we bring a signature coastal chic aesthetic to every project. Drawing inspiration from the natural beauty of the California coast, our designs blend organic textures, soft palettes, and refined elegance to create spaces that feel both aspirational and inviting.</p>
+        <p>Whether it's a modern condo in SoMa or a craftsman in the Berkeley Hills, we tailor our approach to each property's unique character while ensuring broad buyer appeal.</p>
+        <div class="about-names">
+          <div class="about-name">Sydney Broussard<span>Co-Founder & Lead Designer</span></div>
+          <div class="about-name">Sandy Silva<span>Co-Founder & Stylist</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <div class="section-label">Our Services</div>
+      <h2 class="section-title">Staging That Sells</h2>
+      <p class="section-subtitle">From consultation to full-service staging, we provide everything you need to present your home at its absolute best.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><path d="M6 38h36M10 38V20l14-10 14 10v18M18 38v-12h12v12"/></svg>
+        </div>
+        <h3>Full Home Staging</h3>
+        <p>Complete transformation with curated furniture, artwork, and accessories tailored to your home's architecture and target buyer demographic.</p>
+        <span class="service-tag">Most Popular</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 7"/></svg>
+        </div>
+        <h3>Consultation</h3>
+        <p>A detailed walkthrough with personalized recommendations on decluttering, furniture arrangement, paint colors, and improvements to maximize appeal.</p>
+        <span class="service-tag">Great Starting Point</span>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="2"/><circle cx="18" cy="20" r="4"/><path d="M8 34l10-8 6 5 8-10 8 10"/></svg>
+        </div>
+        <h3>Vacant Property Staging</h3>
+        <p>Fully furnish and style empty properties to help buyers visualize the space's potential and create an emotional connection from the first showing.</p>
+        <span class="service-tag">Vacant Homes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="portfolio">
+  <div class="container">
+    <div class="portfolio-header reveal">
+      <div>
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Spaces We've Transformed</h2>
+      </div>
+      <a href="#contact" class="btn-primary btn-dark">Start Your Project</a>
+    </div>
+    <div class="portfolio-grid reveal">
+      <div class="portfolio-item">
+        <div class="p-bg"></div>
+        <div class="portfolio-overlay">
+          <h4>Pacific Heights Victorian</h4>
+          <span>San Francisco</span>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="p-bg"></div>
+        <div class="portfolio-overlay">
+          <h4>Rockridge Craftsman</h4>
+          <span>Oakland</span>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="p-bg"></div>
+        <div class="portfolio-overlay">
+          <h4>Waterfront Modern</h4>
+          <span>Sausalito</span>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="p-bg"></div>
+        <div class="portfolio-overlay">
+          <h4>Hillside Retreat</h4>
+          <span>Berkeley Hills</span>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="p-bg"></div>
+        <div class="portfolio-overlay">
+          <h4>Downtown Loft</h4>
+          <span>San Francisco</span>
+        </div>
+      </div>
+      <div class="portfolio-item">
+        <div class="p-bg"></div>
+        <div class="portfolio-overlay">
+          <h4>Coastal Bungalow</h4>
+          <span>Half Moon Bay</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="container">
+    <div class="process-header reveal">
+      <div class="section-label">Our Process</div>
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">A seamless experience from first call to final reveal — designed to make selling your home effortless.</p>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="step-number">01</div>
+        <h3>Discovery</h3>
+        <p>We visit your property, understand your goals, timeline, and budget to craft the perfect staging plan.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">02</div>
+        <h3>Design</h3>
+        <p>Our team curates a custom design concept reflecting your home's best features and buyer appeal.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">03</div>
+        <h3>Transform</h3>
+        <p>We deliver, arrange, and style every room — typically within one to two days of installation.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-number">04</div>
+        <h3>Sell</h3>
+        <p>Your home hits the market looking its absolute best, making a lasting first impression on every buyer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonial -->
+<div class="testimonial-section">
+  <div class="container reveal">
+    <div class="testimonial-quote">
+      Sandy and Sydney completely transformed our listing. We received multiple offers above asking within the first weekend. Their coastal aesthetic was the perfect match for our property.
+    </div>
+    <div class="testimonial-author">Bay Area Real Estate Agent</div>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-label">Get in Touch</div>
+        <h2 class="section-title">Let's Create<br>Your Scene</h2>
+        <p class="section-subtitle" style="margin-bottom: 3rem;">Ready to stage your home for a successful sale? We'd love to hear from you.</p>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Email</div>
+          <div class="contact-detail-value"><a href="mailto:sandymsilva@yahoo.com">sandymsilva@yahoo.com</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Phone</div>
+          <div class="contact-detail-value"><a href="tel:4158199119">415.819.9119</a></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-label">Service Area</div>
+          <div class="contact-detail-value">California's Central Coast & Bay Area</div>
+        </div>
+      </div>
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" placeholder="Name" required>
+          </div>
+          <div class="form-group">
+            <input type="email" placeholder="Email" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <input type="text" placeholder="Property Address">
+        </div>
+        <div class="form-group">
+          <textarea placeholder="Tell us about your project..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-content">
+      <div>
+        <div class="footer-brand">Creating a Scene</div>
+        <div class="footer-tagline">Coastal chic home staging for California's Central Coast & Bay Area. Transforming spaces, captivating buyers.</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Creating a Scene. All rights reserved.</span>
+      <span>Aptos, California</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Form handler
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.submit-btn');
+    btn.textContent = 'Message Sent!';
+    btn.style.background = '#A3B5A0';
+    btn.style.borderColor = '#A3B5A0';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+
+</body>
+</html>
